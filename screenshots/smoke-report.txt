@@ -1,0 +1,37 @@
+PASS  GET / status -> 200
+PASS  GET /privacy status -> 200
+PASS  GET /wrapped without session redirects -> 307
+PASS  wrong login status -> 401
+PASS  generic error identical: unknown vs wrong-number vs wrong-surname -> identical
+      error body: {"error":"We couldn’t find a match for those details. Check your surname and member number and try again.","code":"invalid"}
+PASS  empty fields -> 400 -> 400
+PASS  cross-site origin refused -> 403
+PASS  Origin: null refused (no 500) -> 403
+PASS  correct login (case/space/format-insensitive) -> 200
+PASS  member page 200 + personalised -> yes
+PASS  member page shows own matches (52) -> >52<
+PASS  apostrophe/hyphen surname login (O'Test-Brown / otestbrown) -> 200
+PASS  video GET with session: status/type -> 200 video/mp4
+      video bytes: 6358569, duration: 39.850000s
+PASS  video Range request -> 206 -> 206
+PASS  download disposition header -> 1
+PASS  video token without session -> 404 -> 404
+PASS  tampered token -> 404 -> 404
+PASS  another member's session + this token -> 404 -> 404
+PASS  private data dir not web-served -> 404
+PASS  zero-match member: page 200, no video element -> 0
+PASS  response headers noindex -> 1
+PASS  secret value absent from member page HTML -> 0
+--- rate limit (5 failures per IP / 15 min, then lockout)
+      attempt 1 -> 401
+      attempt 2 -> 401
+      attempt 3 -> 401
+      attempt 4 -> 401
+      attempt 5 -> 401
+      attempt 6 -> 429
+PASS  6th attempt rate limited -> 429
+      429 body: {"error":"Too many attempts. For security, please wait 15 minutes before trying again.","code":"rate_limited","retryAfter":898}
+PASS  correct creds from the limited IP still refused -> 429
+PASS  Retry-After header present -> 1
+PASS  per-member lockout across IPs blocks even correct creds -> 429
+=== 26 passed, 0 failed

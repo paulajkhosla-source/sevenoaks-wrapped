@@ -1,0 +1,14 @@
+node_modules
+.next
+.env
+.env.*
+!.env.example
+*.log
+.vercel
+.DS_Store
+live-shots
+# Keep fake demo media and hashed member index (no secrets, no real people).
+# Never add PRIVATE-manifest.json or real club CSVs.
+
+# Internal review notes, not part of the demo app.
+neon/

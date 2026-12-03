@@ -1,0 +1,21 @@
+PASS  17.69:1  (need 7)  body text white on navy
+PASS  12.90:1  (need 7)  soft text on navy
+PASS  16.53:1  (need 7)  white on card
+PASS  12.05:1  (need 7)  soft on card
+PASS  8.48:1  (need 7)  amber link/kicker on navy
+PASS  7.92:1  (need 7)  amber on card (code in demo)
+PASS  12.59:1  (need 7)  success green on navy
+PASS  5.16:1  (need 4.5)  button label navy on orange (19px bold = large)
+PASS  5.16:1  (need 4.5)  orange big numerals on navy (>=24px)
+PASS  4.82:1  (need 4.5)  orange big numerals on card (>=24px)
+PASS  5.16:1  (need 4.5)  KPI navy on orange gradient, lightest/darkest stop (large bold)
+PASS  6.19:1  (need 4.5)  KPI navy on lighter gradient stop
+PASS  10.38:1  (need 7)  disabled button white on #2A368F
+PASS  17.73:1  (need 7)  alert text white on dark red
+PASS  16.56:1  (need 7)  limit alert white
+PASS  17.69:1  (need 7)  pill navy on white
+PASS  17.69:1  (need 7)  demo banner navy on white
+PASS  4.82:1  (need 3)  NON-TEXT: bar fill orange vs card
+PASS  5.50:1  (need 3)  NON-TEXT: bar fill periwinkle vs card
+PASS  3.64:1  (need 3)  NON-TEXT: input border vs navy
+PASS  3.43:1  (need n/a)  FOR REFERENCE (not used): white on orange
