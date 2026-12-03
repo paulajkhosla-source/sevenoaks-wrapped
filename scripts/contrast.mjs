@@ -8,6 +8,7 @@ const T = [
   ['button label navy on orange (19px bold = large)', 'navy', 'orange', 4.5], ['orange big numerals on navy (>=24px)', 'orange', 'navy', 4.5], ['orange big numerals on card (>=24px)', 'orange', 'card', 4.5],
   ['KPI navy on orange gradient, lightest/darkest stop (large bold)', 'navy', 'orange', 4.5], ['KPI navy on lighter gradient stop', 'navy', 'orangeLight', 4.5], ['disabled button white on #2A368F', 'white', 'btnDis', 7], ['alert text white on dark red', 'white', 'alertBg', 7], ['limit alert white', 'white', 'limitBg', 7],
   ['pill navy on white', 'navy', 'white', 7], ['demo banner navy on white', 'navy', 'white', 7],
+  ['racketbrief banner copy white on navy', 'white', 'navy', 7], ['racketbrief CTA navy on orange (19px bold = large)', 'navy', 'orange', 4.5], ['racketbrief close white on navy', 'white', 'navy', 7],
   ['NON-TEXT: bar fill orange vs card', 'orange', 'card', 3], ['NON-TEXT: bar fill periwinkle vs card', 'peri', 'card', 3], ['NON-TEXT: input border vs navy', 'line', 'navy', 3],
   ['FOR REFERENCE (not used): white on orange', 'white', 'orange', 0],
 ];

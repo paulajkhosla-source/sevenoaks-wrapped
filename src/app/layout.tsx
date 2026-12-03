@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import { DEMO_ON } from '@/lib/demo';
+import RacketBriefBanner from '@/components/RacketBriefBanner';
+import { RB_BANNER_KEY } from '@/lib/racketbrief-banner';
 
 const poppins = localFont({
   variable: '--font-poppins', display: 'swap',
@@ -23,12 +25,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-GB" className={poppins.variable}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem(${JSON.stringify(RB_BANNER_KEY)})==='1')document.documentElement.setAttribute('data-rb-banner','off')}catch(e){}` }} />
         <a className="skip" href="#main">Skip to content</a>
         <div className="ambient" aria-hidden="true">
           <span className="ring r1" /><span className="ring r2" /><span className="ring r3" />
           <span className="ball b1" /><span className="ball b2" /><span className="ball b3" /><span className="ball b4" />
         </div>
         <div className="app">
+          <RacketBriefBanner />
           {DEMO_ON && (
             <div className="demo-banner" role="note"><b>DEMO</b>All members, numbers and matches are fake. Real club data to follow.</div>
           )}
