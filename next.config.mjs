@@ -24,6 +24,11 @@ export default {
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {
-    return [{ source: '/:path*', headers: security }];
+    const noStore = { key: 'Cache-Control', value: 'private, no-store, no-cache, max-age=0, must-revalidate' };
+    return [
+      { source: '/:path*', headers: security },
+      { source: '/', headers: [noStore] },
+      { source: '/wrapped', headers: [noStore] },
+    ];
   },
 };

@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Logo from '@/components/Logo';
 import Footer from '@/components/Footer';
 import SignOut from '@/components/SignOut';
+import NoStoreBack from '@/components/NoStoreBack';
 import VideoPanel from '@/components/VideoPanel';
 import SharePanel from '@/components/SharePanel';
 import StatsSection from '@/components/Stats';
@@ -24,6 +25,7 @@ export default async function Wrapped() {
   const caption = `My 2026 at Sevenoaks Padel Club: ${s.matches} match${s.matches === 1 ? '' : 'es'}, ${hrs} hours${s.fav_court.name ? `, ${s.fav_court.name} regular` : ''}. #7oPWrapped`;
   return (
     <>
+      <NoStoreBack />
       <header className="topbar"><Logo /><SignOut /></header>
       <main id="main" className="wrap">
         <div className="top">

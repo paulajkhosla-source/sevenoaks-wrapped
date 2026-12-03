@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { SESSION_COOKIE, SESSION_SECONDS, credentialHash, numberKey, sign } from '@/lib/auth';
+import { SESSION_COOKIE, SESSION_SECONDS, credentialHash, numberKey, sessionCookieOptions, sign } from '@/lib/auth';
 import { blockedFor, recordFailure } from '@/lib/ratelimit';
 import { clientIp } from '@/lib/ip';
 import { findByCredential } from '@/lib/members';
@@ -42,8 +42,6 @@ export async function POST(req: NextRequest) {
   }
 
   const res = NextResponse.json({ ok: true }, { headers: noStore });
-  res.cookies.set(SESSION_COOKIE, sign({ k: 's', id: member.id, exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS }), {
-    httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: SESSION_SECONDS,
-  });
+  res.cookies.set(SESSION_COOKIE, sign({ k: 's', id: member.id, exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS }), sessionCookieOptions(SESSION_SECONDS));
   return res;
 }

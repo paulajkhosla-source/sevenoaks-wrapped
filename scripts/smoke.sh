@@ -32,6 +32,13 @@ ok "private data dir not web-served" "$(curl -s -o /dev/null -w '%{http_code}' $
 ok "zero-match member: page 200, no video element" "$(login Nomatches FAKE-1007 10.1.0.7 z.jar >/dev/null; curl -s -b $T/z.jar $B/wrapped | grep -c '<video')" 0
 ok "response headers noindex" "$(curl -sI $B/ | grep -ic 'x-robots-tag: noindex')" 1
 S=$(grep -E '^WRAPPED_SECRET=' .env.local | cut -d= -f2); ok "secret value absent from member page HTML" "$(grep -c -F "$S" $T/w.html)" 0
+ok "wrapped Cache-Control no-store" "$(curl -s -D - -o /dev/null -b $T/a.jar $B/wrapped | grep -ic 'cache-control:.*no-store')" 1
+echo "--- sign out"
+ok "logout status" "$(curl -s -o /dev/null -w '%{http_code}' -b $T/a.jar -c $T/a.jar -X POST $B/api/logout)" 200
+ok "after logout /wrapped redirects" "$(curl -s -o /dev/null -w '%{http_code}' -b $T/a.jar $B/wrapped)" 307
+ok "after logout / is the login page" "$(curl -s -o $T/home.html -w '%{http_code}' -b $T/a.jar $B/)" 200
+ok "after logout login form is shown" "$(grep -c 'id=\"surname\"' $T/home.html | sed 's/^[1-9].*/yes/')" yes
+ok "after logout home does not bounce to /wrapped" "$(curl -s -o /dev/null -w '%{http_code}' -b $T/a.jar $B/)" 200
 echo "--- rate limit (5 failures per IP / 15 min, then lockout)"
 for i in 1 2 3 4 5 6; do c=$(curl -s -o $T/r.json -w '%{http_code}' -X POST $B/api/login -H "$J" -H 'x-forwarded-for: 10.2.0.9' -d "{\"surname\":\"Guess$i\",\"number\":\"FAKE-100$i\"}"); echo "      attempt $i -> $c"; done
 ok "6th attempt rate limited" "$c" 429; echo "      429 body: $(cat $T/r.json)"

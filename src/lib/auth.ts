@@ -3,6 +3,15 @@ import { cookies } from 'next/headers';
 
 export const SESSION_COOKIE = process.env.NODE_ENV === 'production' ? '__Host-wrapped_session' : 'wrapped_session';
 export const SESSION_SECONDS = 30 * 60;
+/** Attributes must match on set and clear. __Host- cookies are ignored by the browser unless Secure and Path=/ are set and Domain is omitted. */
+export const sessionCookieOptions = (maxAge: number) => ({
+  httpOnly: true as const,
+  sameSite: 'lax' as const,
+  secure: process.env.NODE_ENV === 'production',
+  path: '/',
+  maxAge,
+  ...(maxAge === 0 ? { expires: new Date(0) } : {}),
+});
 export const MEDIA_SECONDS = 15 * 60;
 
 function secret(): string {
